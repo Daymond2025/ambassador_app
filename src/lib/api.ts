@@ -145,14 +145,14 @@ export interface RegisterPayload {
 
 export const authApi = {
   login: (data: { email: string; password: string }) =>
-    apiClient.post<{ data: { user: unknown; token: string; option: { role: string; is_admin: boolean } } }>(
-      '/login',
+    publicClient.post<{ data: { user: unknown; token: string; option: { role: string; is_admin: boolean } } }>(
+      '/auth/ambassador/login',
       data
     ),
 
   register: (data: RegisterPayload) =>
-    apiClient.post<{ data: { user: unknown; token: string; option: { role: string; is_admin: boolean } } }>(
-      '/register',
+    publicClient.post<{ data: { user: unknown; token: string; option: { role: string; is_admin: boolean } } }>(
+      '/auth/ambassador/register',
       data
     ),
 };
