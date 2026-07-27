@@ -210,7 +210,7 @@ export default function CommandesPage() {
           </div>
         </div>
 
-        <div className="card hero">
+        <div className={`card hero${nouvelleCount > 0 ? ' hero-active' : ''}`}>
           {nouvelleCount > 0 ? (
             <>
               <div className="hl">
